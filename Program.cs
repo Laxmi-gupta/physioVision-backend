@@ -7,6 +7,10 @@ using PhysioVisionAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.WebHost.UseUrls(
+    $"http://*:{Environment.GetEnvironmentVariable("PORT") ?? "8080"}"
+);
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -19,7 +23,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll", policy =>
     {
-        policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod();
+        policy.WithOrigins("http://localhost:5173").AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod();
     });
 });
 
